@@ -155,34 +155,93 @@ internal class Program
         // Exempel på hur du lägger till en produkt i dictionaryn:
         // products["KAFFE"] = new Product("KAFFE", "Kaffe", 15.00m, 50);
         //
-        // TODO:
         // Lägg till minst 10 produkter i products-dictionaryn.
         // Välj egna koder, namn, priser och lagersaldon.
 
-
+        products["VÄRMEMATTA"] = new Product(
+            "VÄRMEMATTA",
+            "Reptil Värmematta med termostat",
+            379.00m,
+            23
+        );
+        products["UVB-BELYSNING-A"] = new Product(
+            "UVB-BELYSNING-A",
+            "UVB Belysning 6% 60cm",
+            1399.00m,
+            7
+        );
+        products["UVB-BELYSNING-B"] = new Product(
+            "UVB-BELYSNING-B",
+            "UVB Belysning 2.5% 90cm",
+            1499.00m,
+            13
+        );
+        products["EXO-TERRA-XL"] = new Product(
+            "EXO-TERRA-XL",
+            "Reptil Terrarium Extra Large",
+            5695.00m,
+            2
+        );
+        products["EXO-TERRA-L"] = new Product("EXO-TERRA-L", "Reptil Terrarium Large", 3399.00m, 5);
+        products["EXO-TERRA-M"] = new Product(
+            "EXO-TERRA-M",
+            "Reptil Terrarium Medium",
+            2279.00m,
+            11
+        );
+        products["EXO-TERRA-S"] = new Product(
+            "EXO-TERRA-S",
+            "Reptil Terrarium Small",
+            1479.00m,
+            17
+        );
+        products["FODER-A"] = new Product("FODER-A", "Reptil Foder Möss - Pinky 100st", 300.00m, 5);
+        products["FODER-B"] = new Product(
+            "FODER-B",
+            "Reptil Foder Möss - Specky 100st",
+            379.00m,
+            3
+        );
+        products["FODER-C"] = new Product("FODER-C", "Reptil Foder Möss - Fuzzy 100st", 379.00m, 2);
     }
 
     static void PrintProducts()
     {
         Console.WriteLine("=== Produkter ===");
 
-        // TODO:
         // Loopa igenom dictionaryn products.
         // Skriv ut varje produkt.
         // Räkna även ut totalt lagervärde.
         // Lagervärde för en produkt:
         // product.Price * product.Stock
+        decimal totaltVärde = 0;
+        int itemNo = 1;
+        foreach (var p in products)
+        {
+            Console.WriteLine(
+                $"{itemNo}. {p.Value.Name}, Pris: {p.Value.Price} SEK, Lagerstatus: {p.Value.Stock} St. "
+            );
+            itemNo++;
+            totaltVärde += p.Value.Price * p.Value.Stock;
+        }
 
+        Console.WriteLine(Environment.NewLine);
+        Console.WriteLine("=== Ekonomistatus ===");
+        Console.WriteLine($"Totalt lagervärde: {totaltVärde} SEK");
 
         // Fråga:
         // Varför passar Dictionary bra för ett produktregister?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine(Environment.NewLine);
+        Console.WriteLine("=== Fråga: Varför passar Dictionary bra för ett produktregister? ===");
+
+        Console.WriteLine(
+            "Svar: För att i C#, med key, value i Dictionary, vi kan lagra produktinformation på ett kortfattat och isolerat sätt med en unik key som fungerar som ett id."
+        );
     }
 
     static void FindProduct()
     {
         Console.Write("Ange produktkod: ");
-        
 
         // TODO:
         // Hämta produktens code
