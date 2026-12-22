@@ -22,12 +22,12 @@ internal class Program
 
     static void Main(string[] args)
     {
-        //ToDo implementera 
+        //ToDo implementera
         SeedProducts();
 
         bool running = true;
 
-       do
+        do
         {
             PrintMenu();
 
@@ -128,8 +128,7 @@ internal class Program
             Console.WriteLine("Tryck på valfri tangent för att fortsätta...");
             Console.ReadKey();
             Console.Clear();
-        }
-        while(running);
+        } while (running);
     }
 
     static void PrintMenu()
@@ -202,7 +201,7 @@ internal class Program
     static void AddProduct()
     {
         Console.WriteLine("TODO: Implementera AddProduct.");
-      
+
         // TODO:
         // Läs in produktkod.
         // Gör produktkoden till stora bokstäver med .ToUpper().
@@ -228,9 +227,8 @@ internal class Program
         // Läs in nytt lagersaldo från användaren.
         // Validera
         // Ändra produktens Stock. Validera även i product
-        // 
+        //
         // Logga ändringen.
-
     }
 
     static decimal GetPriceBad(string code)
@@ -286,7 +284,7 @@ internal class Program
     static void AddCustomerToQueue()
     {
         Console.WriteLine("TODO: Implementera AddCustomerToQueue.");
-        
+
         // TODO:
         // Läs in kundens namn (använd InputHelpers.ReadString).
         // Skapa ett Customer-objekt med namnet.
@@ -302,7 +300,7 @@ internal class Program
     static void ServeNextCustomer()
     {
         Console.WriteLine("TODO: Implementera ServeNextCustomer.");
-        
+
         // TODO:
         // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
         // Om den inte är tom:
@@ -587,8 +585,6 @@ internal class Program
         {
             Console.WriteLine("Strängen är INTE välformad.");
         }
-
-        
     }
 
     static bool CheckParentheses(string text)
