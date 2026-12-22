@@ -2,7 +2,7 @@
 
 public class MenuConstants
 {
-    public const string Title = "===== ÖVNING 4 - MINNE, KOLLEKTIONER OCH REKURSION =====";
+    public const string Title = "===== ÖVNING 3 - MINNE, KOLLEKTIONER OCH REKURSION =====";
 
     public const string ShowProducts = "1";
     public const string FindProduct = "2";
