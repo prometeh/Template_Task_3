@@ -633,11 +633,15 @@ internal class Program
     static void ReverseTextLab()
     {
         Console.WriteLine("=== Stack-labb: vänd text ===");
-        Console.WriteLine("TODO: Implementera ReverseTextLab.");
 
-        // TODO:
         // Läs in en text från användaren.
         // Skriv ut texten bakofram använd en lämplig collektion.
+        string input = InputHelpers.ReadString(
+            "jag kommer att skriva ut vad du skriver bakofram: "
+        );
+
+        // googlade detta, man kan även använda Array.Reverse(str.toCharArray())
+        Console.WriteLine($"Bakfram: {new String(input.Reverse().ToArray())}");
     }
 
     #endregion
