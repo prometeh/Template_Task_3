@@ -463,7 +463,7 @@ internal class Program
 
         // Fråga:
         Console.WriteLine(Environment.NewLine);
-        Console.WriteLine("=== Varför passar Queue bättre än Stack för en kundkö? ===");
+        Console.WriteLine("=== Fråga: Varför passar Queue bättre än Stack för en kundkö? ===");
         Console.WriteLine(
             "Svar: För att vi vill behålla våras FIFO metod av Queue eftersom den representerar äkta modellen i verkligheten för kundkö."
         );
