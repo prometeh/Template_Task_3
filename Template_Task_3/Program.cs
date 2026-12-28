@@ -445,18 +445,28 @@ internal class Program
 
     static void ServeNextCustomer()
     {
-        Console.WriteLine("TODO: Implementera ServeNextCustomer.");
-
-        // TODO:
         // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
         // Om den inte är tom:
         // Använd Dequeue för att ta bort och hämta den första kunden.
         // Skriv ut vilken kund som blev betjänad.
         // Lägg till ett loggmeddelande i logMessages.
+        string msg = "Det finns inga kunder i kö!";
+
+        if (customerQueue.Any())
+        {
+            Customer customer = customerQueue.Dequeue();
+            msg = $"Kunden med namnet {customer.Name} har blivit betjänad.";
+        }
+
+        Console.WriteLine(msg);
+        logMessages.Add(msg);
 
         // Fråga:
-        // Varför passar Queue bättre än Stack för en kundkö?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine(Environment.NewLine);
+        Console.WriteLine("=== Varför passar Queue bättre än Stack för en kundkö? ===");
+        Console.WriteLine(
+            "Svar: För att vi vill behålla våras FIFO metod av Queue eftersom den representerar äkta modellen i verkligheten för kundkö."
+        );
     }
 
     static void PrintCustomerQueue()
