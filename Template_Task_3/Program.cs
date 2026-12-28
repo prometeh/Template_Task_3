@@ -419,18 +419,28 @@ internal class Program
 
     static void AddCustomerToQueue()
     {
-        Console.WriteLine("TODO: Implementera AddCustomerToQueue.");
-
-        // TODO:
         // Läs in kundens namn (använd InputHelpers.ReadString).
         // Skapa ett Customer-objekt med namnet.
         // Lägg kunden i customerQueue med Enqueue.
         // Skriv ut att kunden lagts till och vilken plats i kön de har.
         // Lägg till ett loggmeddelande i logMessages.
+        string name = InputHelpers.ReadString("Kundens namn: ");
+        Customer customer = new Customer(name);
+        customerQueue.Enqueue(customer);
+        Console.WriteLine(
+            $"Kunden with namn: {customer.Name} har lagt till kön.\n Kunden plats i kön: {customerQueue.Count()}."
+        );
+        logMessages.Add(
+            $"Kund med namnet {customer.Name} har placerats i kön @ {customer.AddedAt.ToLocalTime()}"
+        );
 
         // Fråga:
-        // Vad betyder FIFO?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine(Environment.NewLine);
+        Console.WriteLine("=== Fråga: Vad betyder FIFO? ===");
+
+        Console.WriteLine(
+            "Svar: First In First Out, det betyder att när vi ta bort ett element från kön, det är första/äldst elementet."
+        );
     }
 
     static void ServeNextCustomer()
