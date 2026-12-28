@@ -376,7 +376,6 @@ internal class Program
 
     static decimal GetPriceBetter(string code)
     {
-        // TODO:
         // Skriv om GetPriceBad med en lokal Dictionary istället för if/else.
         // Samma fyra produkter och priser som i GetPriceBad ska finnas.
         // Använd TryGetValue för att slå upp priset.
@@ -384,12 +383,30 @@ internal class Program
         //
         // Jämför sedan de två metoderna — vad händer om du behöver lägga till
         // en femte produkt? Vilken metod är enklare att utöka?
+        Dictionary<string, decimal> productsCodeWithPrices = new Dictionary<string, decimal>();
+        productsCodeWithPrices.Add("KAF", 15);
+        productsCodeWithPrices.Add("TE", 12);
+        productsCodeWithPrices.Add("BUL", 18);
+        productsCodeWithPrices.Add("MCK", 35);
+
+        decimal price = productsCodeWithPrices.TryGetValue(code, out decimal value) ? value : -1;
+
+        string msg =
+            price >= 0 ? $"Priset för {code}: {price} SEK" : "Inga produkt hittades, försök igen.";
+
+        Console.WriteLine(msg);
 
         // Fråga:
-        // Varför är Dictionary-lösningen bättre än många if/else-satser?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine(Environment.NewLine);
+        Console.WriteLine(
+            "=== Fråga: Varför är Dictionary-lösningen bättre än många if/else-satser? ==="
+        );
 
-        return -1;
+        Console.WriteLine(
+            "Svar: Utöver läsbarhet är det lättare att underhålla och utöka. Det är också mer robust på grund av dictionaryn datastruktur."
+        );
+
+        return price;
     }
 
     #endregion
