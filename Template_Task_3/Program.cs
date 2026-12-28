@@ -251,7 +251,7 @@ internal class Program
         string input = InputHelpers.ReadString("").ToUpper();
         string result = products.TryGetValue(input, out Product? value)
             ? value.ToString()
-            : "Product Not Found!";
+            : "Produkten hittades inte!";
 
         Console.WriteLine(result);
 
