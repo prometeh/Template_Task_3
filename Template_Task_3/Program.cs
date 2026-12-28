@@ -510,7 +510,6 @@ internal class Program
 
     static void SellProduct()
     {
-        // TODO:
         // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
         // Använd Peek för att se vilken kund som står först (utan att ta bort dem).
         // Läs in produktkod.
@@ -524,12 +523,80 @@ internal class Program
         // Extra:
         // Bestäm om kunden ska tas bort från kön efter köp eller inte.
         // Motivera ditt val i kommentar.
+        // Jag bestämde att kunden ska tas bort från kön efter köp så att vi kan fortsätta med
+        // andra kunder i kön helt enkelt.
 
-        Console.WriteLine("TODO: Implementera SellProduct.");
+        if (customerQueue.Any())
+        {
+            Customer customer = customerQueue.Peek();
+            bool buyMore = false;
+            do
+            {
+                Product? product = FindProduct(printQnA: false);
+                string msg =
+                    $"Misslyckades försök att beställa en produkt av {customer.Name} - Orsak: ";
+
+                if (product != null)
+                {
+                    if (product.Stock > 0)
+                    {
+                        --product.Stock;
+                        Sale order = new Sale(
+                            product.Code,
+                            product.Name,
+                            product.Price,
+                            customer.Name
+                        );
+
+                        saleHistory.Push(order);
+                        msg = $"{order.ToString()}";
+                        Console.WriteLine("Beställning lyckades.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Slut i lager, kom tillbaka senare.");
+                        msg = $"{msg} brist på produkt: {product.ToString()}";
+                    }
+                }
+                else
+                {
+                    msg = $"{msg} oidentifierad produktkod";
+                }
+                logMessages.Add(msg);
+                ASK_AGAIN:
+                string input = InputHelpers.ReadString("Vill du beställa mer? (y/N)").ToLower();
+                switch (input)
+                {
+                    case "y" or "yes" or "j" or "ja":
+                        buyMore = true;
+                        break;
+                    case "n" or "no" or "nej":
+                        buyMore = false;
+                        break;
+                    default:
+                        Console.WriteLine("Svara med ja/j/yes/y eller nej/n/no!");
+                        goto ASK_AGAIN;
+                }
+            } while (buyMore);
+            Customer satisfiedCustomer = customerQueue.Dequeue();
+            string dequeueMsg = $"Kunden {satisfiedCustomer.Name} har lämnat kön.";
+            Console.WriteLine(dequeueMsg);
+            logMessages.Add(dequeueMsg);
+        }
+        else
+        {
+            Console.WriteLine("Det finns ingen kund i kön!");
+            logMessages.Add(
+                "Misslyckades försök att sälja en produkt - Orsak: Det finns ingen kund i kön!"
+            );
+        }
 
         // Fråga:
-        // Varför sparar vi försäljningar i en Stack?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine(Environment.NewLine);
+        Console.WriteLine("=== Fråga: Varför sparar vi försäljningar i en Stack? ===");
+        Console.WriteLine(
+            "Svar: För att vi vill behålla stackens LIFO metoden, eftersom den representerar äkta modellen i verkligheten för tidbaserad (saleHistory) data när vi behöver att gå från sist till tillbaka."
+        );
     }
 
     static void UndoLastSale()
