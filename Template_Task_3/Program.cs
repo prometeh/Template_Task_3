@@ -315,8 +315,6 @@ internal class Program
 
     static void ChangeStock()
     {
-        Console.WriteLine("TODO: Implementera ChangeStock.");
-        // TODO:
         // Läs in produktkod.
         // Slå upp produkten med TryGetValue.
         // Läs in nytt lagersaldo från användaren.
@@ -324,6 +322,33 @@ internal class Program
         // Ändra produktens Stock. Validera även i product
         //
         // Logga ändringen.
+        Product? product = FindProduct(printQnA: false);
+        string logMsg = "Misslyckades försök att ändra lagersaldo för en ogiltig produkt.";
+
+        if (product is not null)
+        {
+            int inventoyBalance = product.Stock;
+            Console.WriteLine($"Nuvarande lagersaldo: {inventoyBalance}");
+            int newInventoryBalance = InputHelpers.ReadInt("Ny lagersaldo: ");
+            if (newInventoryBalance >= 0)
+            {
+                Console.WriteLine($"Innan förändring: {product.ToString()}");
+                product.Stock = newInventoryBalance;
+                Console.WriteLine($"Efter förändring: {product.ToString()}");
+
+                logMsg =
+                    $"Lagersaldo för {product.Name} har ändrats från {inventoyBalance} till {newInventoryBalance}";
+            }
+            else
+            {
+                Console.WriteLine(
+                    "Det går inte att ändra lagersaldo till negativt värde, försök igen!"
+                );
+                logMsg = "Misslyckades försök att ändra lagersaldo till negativt värde.";
+            }
+        }
+
+        logMessages.Add(logMsg);
     }
 
     static decimal GetPriceBad(string code)
