@@ -242,7 +242,6 @@ internal class Program
     {
         Console.Write("Ange produktkod: ");
 
-        // TODO:
         // Hämta produktens code
         // Gör koden till stora bokstäver med .ToUpper()
         // Slå upp produkten med TryGetValue
