@@ -473,7 +473,6 @@ internal class Program
     {
         Console.WriteLine("=== Kundkö ===");
 
-        // TODO:
         // Om customerQueue är tom, skriv att kön är tom.
         // Annars: loopa igenom customerQueue med en räknare.
         // Skriv ut platsnummer, namn och tidsstämpel för varje kund.
@@ -484,8 +483,21 @@ internal class Program
         // 3. Stina (2026-05-26 10:03)
         //
         // Tips: foreach fungerar på Queue utan att ta bort elementen.
-
-        Console.WriteLine("TODO: Implementera PrintCustomerQueue.");
+        if (customerQueue.Any())
+        {
+            int num = 1;
+            foreach (Customer customer in customerQueue)
+            {
+                Console.WriteLine(
+                    $"{num}. {customer.Name} ({customer.AddedAt.ToString("yyyy-MM-dd HH:mm")})"
+                );
+                num++;
+            }
+        }
+        else
+        {
+            Console.WriteLine("Kön är tom.");
+        }
     }
 
     #endregion
