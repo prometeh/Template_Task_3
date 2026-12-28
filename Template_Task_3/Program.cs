@@ -238,7 +238,7 @@ internal class Program
         );
     }
 
-    static void FindProduct()
+    static Product? FindProduct(bool printQnA = true)
     {
         Console.Write("Ange produktkod: ");
 
@@ -249,21 +249,26 @@ internal class Program
         // Om produkten finns, skriv ut den.
         // Om produkten saknas, skriv ett felmeddelande.
         string input = InputHelpers.ReadString("").ToUpper();
-        string result = products.TryGetValue(input, out Product? value)
-            ? value.ToString()
+        string result = products.TryGetValue(input, out Product? product)
+            ? product.ToString()
             : "Produkten hittades inte!";
 
         Console.WriteLine(result);
 
         // Fråga:
-        Console.WriteLine(Environment.NewLine);
-        Console.WriteLine(
-            "=== Fråga: Varför är TryGetValue bättre än att skriva products[code] direkt? ==="
-        );
+        if (printQnA)
+        {
+            Console.WriteLine(Environment.NewLine);
+            Console.WriteLine(
+                "=== Fråga: Varför är TryGetValue bättre än att skriva products[code] direkt? ==="
+            );
 
-        Console.WriteLine(
-            "Svar: För att detta är mer idiomatiskt och läsbart, att använda products[code] man behöver att hanteras för KeyNotFoundException. Men TryGetValue ordna detta för oss."
-        );
+            Console.WriteLine(
+                "Svar: För att detta är mer idiomatiskt och läsbart, att använda products[code] man behöver att hanteras för KeyNotFoundException. Men TryGetValue ordna detta för oss."
+            );
+        }
+
+        return product;
     }
 
     static void AddProduct()
