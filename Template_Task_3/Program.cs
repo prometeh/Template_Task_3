@@ -268,9 +268,6 @@ internal class Program
 
     static void AddProduct()
     {
-        Console.WriteLine("TODO: Implementera AddProduct.");
-
-        // TODO:
         // Läs in produktkod.
         // Gör produktkoden till stora bokstäver med .ToUpper().
         // Kontrollera om koden redan finns i products — skriv felmeddelande om den gör det.
@@ -280,10 +277,35 @@ internal class Program
         // Skapa ett Product-objekt.
         // Lägg till produkten i products-dictionaryn.
         // Lägg till ett loggmeddelande i logMessages.
+        string key = InputHelpers.ReadString("infoga produktkod: ").ToUpper();
+        bool isFound = products.ContainsKey(key);
+
+        if (isFound)
+        {
+            Console.WriteLine(
+                "Det finns en produkt med samma produktkod, försök igen med en ny kod!"
+            );
+        }
+        else
+        {
+            string name = InputHelpers.ReadString("Produktens namn: ");
+            decimal price = InputHelpers.ReadDecimal("Produktens pris: ");
+            int inventoryBalance = InputHelpers.ReadInt("Produktens lagersaldo: ");
+            Product newItem = new Product(key, name, price, inventoryBalance);
+            string logMsg = products.TryAdd(key, newItem)
+                ? $"{newItem.ToString()} har lagts till i products"
+                : $"{newItem.ToString()} har INTE lagts till i products";
+            logMessages.Add(logMsg);
+        }
 
         // Fråga:
         // Vad är nyckeln och vad är värdet i products?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine(Environment.NewLine);
+        Console.WriteLine("=== Fråga: Vad är nyckeln och vad är värdet i products? ===");
+
+        Console.WriteLine(
+            "Svar: nyckeln är ett unik produktkod som är typ av string, och värdet är produkten som är typ av Product."
+        );
     }
 
     static void ChangeStock()
