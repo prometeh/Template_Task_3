@@ -248,12 +248,22 @@ internal class Program
         // Slå upp produkten med TryGetValue
         // Om produkten finns, skriv ut den.
         // Om produkten saknas, skriv ett felmeddelande.
+        string input = InputHelpers.ReadString("").ToUpper();
+        string result = products.TryGetValue(input, out Product? value)
+            ? value.ToString()
+            : "Product Not Found!";
 
-        Console.WriteLine("TODO: Implementera FindProduct.");
+        Console.WriteLine(result);
 
         // Fråga:
-        // Varför är TryGetValue bättre än att skriva products[code] direkt?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine(Environment.NewLine);
+        Console.WriteLine(
+            "=== Fråga: Varför är TryGetValue bättre än att skriva products[code] direkt? ==="
+        );
+
+        Console.WriteLine(
+            "Svar: För att detta är mer idiomatiskt och läsbart, att använda products[code] man behöver att hanteras för KeyNotFoundException. Men TryGetValue ordna detta för oss."
+        );
     }
 
     static void AddProduct()
