@@ -431,7 +431,7 @@ internal class Program
             $"Kunden with namn: {customer.Name} har lagt till kön.\n Kunden plats i kön: {customerQueue.Count()}."
         );
         logMessages.Add(
-            $"Kund med namnet {customer.Name} har placerats i kön @ {customer.AddedAt.ToLocalTime()}"
+            $"Kund med namnet {customer.Name} har placerats i kön @ {customer.AddedAt.ToString("yyyy-MM-dd HH:mm:ss")}"
         );
 
         // Fråga:
