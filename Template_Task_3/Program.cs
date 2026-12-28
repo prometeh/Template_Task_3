@@ -219,7 +219,7 @@ internal class Program
         foreach (var p in products)
         {
             Console.WriteLine(
-                $"{itemNo}. {p.Value.Name}, Pris: {p.Value.Price} SEK, Lagerstatus: {p.Value.Stock} St. "
+                $"{itemNo}. {p.Value.Name} ({p.Value.Code}), Pris: {p.Value.Price} SEK, Lagerstatus: {p.Value.Stock} St. "
             );
             itemNo++;
             totaltVärde += p.Value.Price * p.Value.Stock;
@@ -230,7 +230,6 @@ internal class Program
         Console.WriteLine($"Totalt lagervärde: {totaltVärde} SEK");
 
         // Fråga:
-        // Varför passar Dictionary bra för ett produktregister?
         Console.WriteLine(Environment.NewLine);
         Console.WriteLine("=== Fråga: Varför passar Dictionary bra för ett produktregister? ===");
 
