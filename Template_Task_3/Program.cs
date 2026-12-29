@@ -754,26 +754,32 @@ internal class Program
 
         string[] weekdays = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag"];
 
-        // TODO:
         // Skriv ut alla veckodagar med en for-loop.
         // Tips: använd weekdays.Length för att veta hur många element det finns.
+        Console.WriteLine("veckodagar med for:");
+        for (int i = 0; i < weekdays.Length; i++)
+        {
+            Console.WriteLine(weekdays[i]);
+        }
 
-        // TODO:
         // Skriv ut alla veckodagar med foreach.
+        Console.WriteLine("veckodagar med foreach:");
+        foreach (string day in weekdays)
+        {
+            Console.WriteLine(day);
+        }
 
-        Console.WriteLine("TODO: Implementera utskrifter i ArrayLab.");
+        Console.WriteLine(
+            "Fråga 1: När passar en array bättre än en List? Svar 1: När vi vet exakt hur många items som finns i vår kollektion och den begränsningen är viktig för oss; även när vi arbetar med begränsade resurser och varje byte i minnen är värdefullt :)"
+        );
 
-        // Fråga 1:
-        // När passar en array bättre än en List?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        Console.WriteLine(
+            "Fråga 2: Vad händer om du försöker skriva weekdays[5]? Svar 2: Vi kommer att ha ett exception (out of boundary troligen), appen kommer att crasha om man hanterar inte detta."
+        );
 
-        // Fråga 2:
-        // Vad händer om du försöker skriva weekdays[5]?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
-
-        // Fråga 3:
-        // Varför måste arrayens storlek anges från början?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
+        Console.WriteLine(
+            "Fråga 3: Varför måste arrayens storlek anges från början? Svar 3: Jämfört med List är Array mer effektiva på grund av att de är statiska till sin natur, vilket innebär att det allocated memory kommer inte att förändras när det har skapat."
+        );
     }
 
     #endregion
