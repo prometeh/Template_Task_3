@@ -797,7 +797,6 @@ internal class Program
         Console.WriteLine("Skriv en mening:");
         string text = ReadLine;
 
-        //ToDo: Skriv koden för CountWords
         Dictionary<string, int> wordCounts = CountWords(text);
 
         Console.WriteLine("Resultat:");
@@ -807,16 +806,15 @@ internal class Program
             Console.WriteLine($"{pair.Key}: {pair.Value}");
         }
 
-        // Fråga:
-        // Varför passar Dictionary bra när vi ska räkna ord?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine(
+            "Fråga: Varför passar Dictionary bra när vi ska räkna ord? Svar: Eftersom nyckelvärdesparet i ordböcker kan lagra \"ord\" som unika nycklar och \"occurrence\" som värde. datastrukturen är också lämplig för att enkelt komma åt varje ord med dess occurrences."
+        );
     }
 
     static Dictionary<string, int> CountWords(string text)
     {
         Dictionary<string, int> wordCounts = new Dictionary<string, int>();
 
-        // TODO:
         // Dela upp text i ord med string.Split.
         // Separera på: mellanslag (ett eller flera), punkt, !, ?, :, ;
         // Tips: string[] words = text.Split(new char[] { ' ', '.', '!', '?', ':', ';' },
@@ -826,10 +824,21 @@ internal class Program
         // Gör varje ord till gemener med .ToLower() så att "Hej" och "hej" räknas som samma.
         // Om ordet redan finns i wordCounts → öka värdet med 1.
         // Annars → lägg till ordet med värdet 1.
+        string[] words = text.Split(
+                new char[] { ' ', '.', '!', '?', ':', ';', ',' },
+                StringSplitOptions.RemoveEmptyEntries
+            )
+            .ToArray();
 
-        // Fråga:
-        // Vad är nyckeln och vad är värdet i wordCounts?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        foreach (string word in words)
+        {
+            int occurence = words.Count(word);
+            wordCounts[word] = occurence;
+        }
+
+        Console.WriteLine(
+            "Fråga: Vad är nyckeln och vad är värdet i wordCounts? Svar: key: ord, value: occurrence"
+        );
 
         return wordCounts;
     }
