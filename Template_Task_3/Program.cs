@@ -707,25 +707,32 @@ internal class Program
         shoppingList.Remove("Smör");
         PrintListInfo(shoppingList, "Efter Remove");
 
-        // TODO:
         // Lägg till minst 4 egna varor med en loop.
+
+        foreach ((string key, Product value) in products)
+        {
+            shoppingList.Add(value.Name);
+        }
         // Skriv ut hela listan.
 
-        // Fråga 1:
-        // Vad betyder Count?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        foreach (string item in shoppingList)
+        {
+            Console.WriteLine(item);
+        }
 
-        // Fråga 2:
-        // Vad betyder Capacity?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        Console.WriteLine(
+            "Fråga 1: Vad betyder Count? Svar 1: det är ett nummer som representerar hur många objekt finns i listan."
+        );
+        Console.WriteLine(
+            "Fråga 2: Vad betyder Capacity? Svar 2: det är det totala antalet element som den interna datastrukturen kan innehålla utan att ändra storlek."
+        );
+        Console.WriteLine(
+            "Fråga 3: Varför ökar inte Capacity med exakt 1 varje gång?Svar 3: Enkelt sagt, det är för optimizations skull; eftersom List sitter i heapen, varje gång vi försöker att öka kapacitet, memory allocator behöver att göra ett ny allocation i minnen och kopiera elementer till en ny plats som passar bäst för den situationen. då värden hopper oftast dubbelt med Capacity."
+        );
 
-        // Fråga 3:
-        // Varför ökar inte Capacity med exakt 1 varje gång?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
-
-        // Fråga 4:
-        // Minskar Capacity automatiskt när element tas bort?
-        Console.WriteLine("Svar 4: TODO - skriv ditt svar här");
+        Console.WriteLine(
+            "Fråga 4: Minskar Capacity automatiskt när element tas bort? Svar 4: Nej, tills Listen lever i heapen och inte tas bort via GC, kapacitet kommer inte att minska automatiskt."
+        );
     }
 
     static void PrintListInfo(List<string> list, string message)
