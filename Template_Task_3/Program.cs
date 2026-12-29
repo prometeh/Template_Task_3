@@ -656,15 +656,29 @@ internal class Program
     {
         Console.WriteLine("=== Logg ===");
 
-        // TODO:
         // Om logMessages är tom, skriv "Inga loggmeddelanden finns."
         // Annars: loopa igenom logMessages och skriv ut varje meddelande.
 
-        Console.WriteLine("TODO: Implementera PrintLog.");
+        if (!logMessages.Any())
+        {
+            Console.WriteLine("Inga loggmeddelanden finns.");
+        }
+        else
+        {
+            int num = 1;
+            foreach (string line in logMessages)
+            {
+                Console.WriteLine($"Log no.{num}: {line}");
+                num++;
+            }
+        }
 
         // Fråga:
-        // Varför passar List bra för loggmeddelanden?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine(Environment.NewLine);
+        Console.WriteLine("=== Fråga: Varför passar List bra för loggmeddelanden? ===");
+        Console.WriteLine(
+            "Svar: För att vi kan lägga till eller ta bort element utan att oroa om ordning eller om de finns plats for objektet (dynamisk och ordered)."
+        );
     }
 
     static void ListLab()
