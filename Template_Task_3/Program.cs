@@ -911,7 +911,6 @@ internal class Program
             }
         }
 
-        // Fråga: Varför är Dictionary + Stack bättre än bara Stack med if/else för matchningen?
         Console.WriteLine(
             "Fråga: Varför är Dictionary + Stack bättre än bara Stack med if/else för matchningen? Svar: För att den är mer läsbar och mer maintainable"
         );
