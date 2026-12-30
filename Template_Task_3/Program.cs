@@ -967,33 +967,35 @@ internal class Program
         Console.WriteLine(product1);
         Console.WriteLine(product2);
 
-        // Fråga 1:
-        // Varför ändras inte number1 när number2 ändras?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        Console.WriteLine(
+            "Fråga 1: Varför ändras inte number1 när number2 ändras? Svar 1: Because int is Value Type and it is declared directly and not by instantiation of another reference type, it sits in the stack as we know exact amount of memory required for it, so when we assign num 2 to num 1, it copies the value."
+        );
 
-        // Fråga 2:
-        // Varför ändras inte score1.Points när score2.Points ändras?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        Console.WriteLine(
+            "Fråga 2: Varför ändras inte score1.Points när score2.Points ändras? Svar 2: Same as integers in last example, Structs are also sitting in stack, thus it copies(clones) itself and the two have their own existence."
+        );
 
-        // Fråga 3:
-        // Varför ändras product1.Stock när product2.Stock ändras?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
+        Console.WriteLine(
+            "Fråga 3: Varför ändras product1.Stock när product2.Stock ändras? Svar 3: Instance of classes on the other hand, are Reference types, meaning that the actual value of the created instance is on the heap and we store a pointer in stack that refers to the actual data. So by just simply assigning a new variable to the instance, we're just creating a new pointer that refers to the same data in the heap."
+        );
 
-        // Fråga 4:
-        // Är Product en value type eller reference type?
-        Console.WriteLine("Svar 4: TODO - skriv ditt svar här");
+        Console.WriteLine(
+            "Fråga 4: Är Product en value type eller reference type? Svar 4: Reference type"
+        );
 
-        // Fråga 5:
-        // Vad ligger på heapen i Product-exemplet?
-        Console.WriteLine("Svar 5: TODO - skriv ditt svar här");
+        Console.WriteLine(
+            "Fråga 5: Vad ligger på heapen i Product-exemplet? Svar 5: all of the data that we created in it's class, only the pointer of its instance is at stack."
+        );
 
-        // Fråga 6:
-        // Vad innebär det att två variabler kan peka på samma objekt?
-        Console.WriteLine("Svar 6: TODO - skriv ditt svar här");
+        //
+        Console.WriteLine(
+            "Fråga 6: Vad innebär det att två variabler kan peka på samma objekt? Svar 6: it means that the object(instance) is the sole data in the heap. As an analogy of object as a kite and its string as pointer, it means that two strings are attached to same kite."
+        );
 
-        // Fråga 7:
-        // Vad är skillnaden mellan stacken i minnet och Stack<T> som datastruktur?
-        Console.WriteLine("Svar 7: TODO - skriv ditt svar här");
+        //
+        Console.WriteLine(
+            "Fråga 7: Vad är skillnaden mellan stacken i minnet och Stack<T> som datastruktur? Svar 7: Stack in the memory is a part of hardware inside the RAM, Stack<T> is a generic data structure that replicates the behavior of physical stack (LIFO); but still it's going to be created on the heap like all other objects"
+        );
     }
 
     #endregion
