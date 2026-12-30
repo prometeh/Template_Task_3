@@ -862,7 +862,6 @@ internal class Program
         Console.WriteLine("Skriv en kodrad eller parentessträng:");
         string input = ReadLine;
 
-        //ToDo skriv koden för CheckParantheses
         bool isCorrect = CheckParentheses(input);
 
         if (isCorrect)
@@ -877,7 +876,6 @@ internal class Program
 
     static bool CheckParentheses(string text)
     {
-        // TODO:
         // Använd en Stack<char> och en Dictionary<char, char>.
         //
         // Tips Dictionary:
@@ -890,18 +888,35 @@ internal class Program
         //
 
         Stack<char> openingParentheses = new Stack<char>();
-        Dictionary<char, char> test = new Dictionary<char, char>();
-        char[] test1 = text.ToCharArray().Where(c => "{[(<>)]}".Contains(c)).ToArray();
-        if (test1.Length % 2 == 0)
+        Dictionary<char, char> ruleSet = new Dictionary<char, char>
         {
-            int middle = test1.Length / 2;
+            ['{'] = '}',
+            ['['] = ']',
+            ['('] = ')',
+            ['<'] = '>',
+        };
+
+        foreach (char c in text)
+        {
+            if ("{[(<".Contains(c))
+            {
+                openingParentheses.Push(c);
+            }
+            else if (">)]}".Contains(c))
+            {
+                if (ruleSet[openingParentheses.Peek()] == c)
+                {
+                    openingParentheses.Pop();
+                }
+            }
         }
 
-        // Fråga:
-        // Varför är Dictionary + Stack bättre än bara Stack med if/else för matchningen?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        // Fråga: Varför är Dictionary + Stack bättre än bara Stack med if/else för matchningen?
+        Console.WriteLine(
+            "Fråga: Varför är Dictionary + Stack bättre än bara Stack med if/else för matchningen? Svar: För att den är mer läsbar och mer maintainable"
+        );
 
-        return false;
+        return !openingParentheses.Any();
     }
 
     // ============================================================
