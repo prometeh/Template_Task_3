@@ -888,6 +888,15 @@ internal class Program
         // Stacken håller reda på vilka öppnare du sett men ännu inte stängt.
         // Tänk på vad LIFO innebär här — varför är det precis rätt egenskap för det här problemet?
         //
+
+        Stack<char> openingParentheses = new Stack<char>();
+        Dictionary<char, char> test = new Dictionary<char, char>();
+        char[] test1 = text.ToCharArray().Where(c => "{[(<>)]}".Contains(c)).ToArray();
+        if (test1.Length % 2 == 0)
+        {
+            int middle = test1.Length / 2;
+        }
+
         // Fråga:
         // Varför är Dictionary + Stack bättre än bara Stack med if/else för matchningen?
         Console.WriteLine("Svar: TODO - skriv ditt svar här");
