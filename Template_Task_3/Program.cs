@@ -22,7 +22,6 @@ internal class Program
 
     static void Main(string[] args)
     {
-        //ToDo implementera
         SeedProducts();
 
         bool running = true;
